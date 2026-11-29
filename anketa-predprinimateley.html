@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Опрос предпринимателей | ИИ — это просто</title>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #eef3fb; color: #192541; font: 1rem/1.55 system-ui, sans-serif; }
+main { width: min(100% - 2rem, 40rem); margin: 2rem auto; padding: clamp(1rem, 5vw, 2rem); background: white; border-radius: 1.25rem; }
+h1 { font-size: clamp(1.6rem, 6vw, 2.4rem); line-height: 1.15; margin: .4rem 0; }
+fieldset { border: 0; padding: 0; margin: 1.25rem 0; min-width: 0; }
+legend, .question { font-weight: 700; }
+label.option { display: flex; gap: .6rem; align-items: center; padding: .45rem 0; }
+input[type=radio] { width: 1.1rem; height: 1.1rem; flex-shrink: 0; accent-color: #254fbc; }
+textarea, input[type=text] { display: block; width: 100%; padding: .7rem; margin-top: .5rem; border: 1px solid #687791; border-radius: .5rem; font: inherit; }
+button { background: #254fbc; color: white; border: 0; border-radius: .6rem; padding: .8rem 1.25rem; font: inherit; font-weight: 700; cursor: pointer; margin-top: 1rem; }
+button:disabled { opacity: .65; cursor: wait; }
+:focus-visible { outline: 3px solid #315aca; outline-offset: 3px; }
+#status:empty { margin: 0; }
+</style>
+<script src="/anketa-config.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+<div>Школа «ИИ — это просто»</div>
+<h1>ИИ для своего дела</h1>
+<p>Короткий опрос для участников онлайн-мастер-класса. Ответьте один раз от себя. Не указывайте имя, контакты и данные клиентов.</p>
+</header>
+<form id="survey">
+<fieldset>
+<legend>1. В каком населённом пункте вы ведёте своё дело?</legend>
+<input id="location" name="Населённый пункт" type="text" required maxlength="100" aria-label="Населённый пункт" autocomplete="off" placeholder="Например, Володарск">
+</fieldset>
+<fieldset>
+<legend>2. В каком формате вы работаете?</legend>
+<label class="option"><input type="radio" name="Формат бизнеса" value="Самозанятость без ИП" required>Самозанятый без ИП</label>
+<label class="option"><input type="radio" name="Формат бизнеса" value="ИП без сотрудников">ИП без сотрудников</label>
+<label class="option"><input type="radio" name="Формат бизнеса" value="Микробизнес с командой">Микробизнес с командой</label>
+<label class="option"><input type="radio" name="Формат бизнеса" value="Другое">Другой формат</label>
+</fieldset>
+<fieldset>
+<legend>3. Как вы пользовались нейросетями для своего дела до мастер-класса?</legend>
+<label class="option"><input type="radio" name="До мастер-класса" value="Не пользовались" required>Не пользовались</label>
+<label class="option"><input type="radio" name="До мастер-класса" value="Пробовали, но не использовали в работе">Пробовали, но результат в работе не использовали</label>
+<label class="option"><input type="radio" name="До мастер-класса" value="Использовали в работе">Уже использовали в работе</label>
+</fieldset>
+<fieldset>
+<legend>4. Что получилось во время или после мастер-класса?</legend>
+<label class="option"><input type="radio" name="Результат" value="Посмотрели, самостоятельно не пробовали" required>Посмотрели, самостоятельно пока не пробовали</label>
+<label class="option"><input type="radio" name="Результат" value="Попробовали, готового результата нет">Попробовали, готового результата пока нет</label>
+<label class="option"><input type="radio" name="Результат" value="Подготовили материал, пока не применили">Подготовили материал, пока не использовали его в работе</label>
+<label class="option"><input type="radio" name="Результат" value="Применили в бизнесе">Уже применили результат в своём деле</label>
+</fieldset>
+<label class="question" for="example">5. Приведите один пример. Что сделали и чем это помогло?</label>
+<div id="hint">Если пока ничего не получилось, можно написать, что помешало. Вопрос необязательный.</div>
+<textarea id="example" name="Пример или барьер" rows="3" maxlength="500" aria-describedby="hint"></textarea>
+<fieldset>
+<legend>6. Какая тема очного занятия в Володарске вам сейчас нужнее?</legend>
+<label class="option"><input type="radio" name="Тема очного занятия" value="Соцсети" required>Оформление соцсетей и контент</label>
+<label class="option"><input type="radio" name="Тема очного занятия" value="Сайт">Простая страница или сайт для своего дела</label>
+<label class="option"><input type="radio" name="Тема очного занятия" value="Мини-приложение">Мини-приложение для рабочей задачи</label>
+<label class="option"><input type="radio" name="Тема очного занятия" value="Другая тема">Другая рабочая задача</label>
+<label class="option"><input type="radio" name="Тема очного занятия" value="Не планируют посещать">Пока не планируем посещать</label>
+</fieldset>
+<button type="submit">Отправить ответы</button>
+</form>
+<p id="status" role="status" tabindex="-1"></p>
+</main>
+<script>
+const form = document.querySelector('#survey');
+const button = form.querySelector('button');
+const status = document.querySelector('#status');
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (button.disabled) return;
+
+  const key = window.ANKETA_KEY;
+  if (!key || key === 'ВСТАВЬ_КЛЮЧ_СЮДА') {
+    status.textContent = 'Отправка пока недоступна. Попробуйте позже.';
+    return;
+  }
+
+  const answers = Object.fromEntries(new FormData(form));
+  const payload = {
+    ...answers,
+    access_key: key,
+    subject: 'Опрос предпринимателей после онлайн-мастер-класса',
+    from_name: 'Анкета edu-smile.ru'
+  };
+
+  button.disabled = true;
+  status.textContent = 'Отправляем ответы…';
+  try {
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) throw new Error('Submission failed');
+    form.hidden = true;
+    status.textContent = 'Спасибо! Ответы отправлены.';
+    status.focus();
+  } catch {
+    status.textContent = 'Не получилось отправить ответы. Попробуйте ещё раз.';
+    button.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
+
+
