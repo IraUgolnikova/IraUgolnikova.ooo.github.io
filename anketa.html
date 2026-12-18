@@ -379,9 +379,9 @@
                     <label><input type="radio" name="Документы" value="Не знаю">Не знаю</label>
                 </div>
             </div>
-            <div class="q"><div class="q-title">Нужен ли на сайте ИИ-помощник?</div><div class="options"><label><input type="checkbox" name="ИИ на сайте" value="Отвечать на вопросы клиентов">Отвечать на вопросы клиентов</label><label><input type="checkbox" name="ИИ на сайте" value="Принимать заявки">Принимать заявки</label><label><input type="checkbox" name="ИИ на сайте" value="Помогать выбирать услуги или товары">Помогать выбирать услуги или товары</label><label><input type="checkbox" name="ИИ на сайте" value="Не нужен">Не нужен</label><label><input type="checkbox" name="ИИ на сайте" value="Хочу узнать подробнее">Хочу узнать подробнее</label></div></div><h2 style="margin-top:30px">Продвижение</h2>
+            <div class="q"><div class="q-title">Нужен ли на сайте ИИ-помощник?</div><div class="options"><label><input type="checkbox" name="ИИ на сайте" value="Отвечать на вопросы клиентов">Отвечать на вопросы клиентов</label><label><input type="checkbox" name="ИИ на сайте" value="Принимать заявки">Принимать заявки</label><label><input type="checkbox" name="ИИ на сайте" value="Помогать выбирать услуги или товары">Помогать выбирать услуги или товары</label><label><input type="checkbox" name="ИИ на сайте" value="Не нужен">Не нужен</label><label><input type="checkbox" name="ИИ на сайте" value="Хочу узнать подробнее">Хочу узнать подробнее</label></div></div><h2 style="margin-top:30px">Продвижение и аналитика сайта</h2>
             <div class="q">
-                <div class="q-title">Откуда придут посетители сайта?</div>
+                <div class="q-title">Откуда сейчас приходят или могут приходить посетители сайта?</div>
                 <div class="options">
                     <label><input type="checkbox" name="Откуда посетители" value="Из соцсетей">Из соцсетей</label>
                     <label><input type="checkbox" name="Откуда посетители" value="Из поиска Яндекса/Google">Из поиска</label>
@@ -390,11 +390,18 @@
                 </div>
             </div>
             <div class="q">
-                <div class="q-title">Нужна ли настройка для поиска (SEO) и статистика посещений (Яндекс.Метрика)?</div>
-                <div class="options">
-                    <label><input type="radio" name="SEO и Метрика" value="Да">Да</label>
-                    <label><input type="radio" name="SEO и Метрика" value="Нет">Нет</label>
-                    <label><input type="radio" name="SEO и Метрика" value="Не знаю">Не знаю</label>
+                <div class="q-title">Какая помощь с продвижением и развитием сайта вам нужна?</div>
+                <p class="hint">Можно выбрать несколько вариантов. Если пока не знаете, с чего начать, выберите консультацию.</p>
+                <div class="options" id="promotionOptions">
+                    <label><input type="checkbox" name="Продвижение и аналитика сайта" value="SEO — чтобы сайт находили в Яндексе и Google">SEO — чтобы сайт находили в Яндексе и Google</label>
+                    <label><input type="checkbox" name="Продвижение и аналитика сайта" value="GEO/AEO — чтобы бизнес могли находить через нейросети и ИИ-поиск">GEO/AEO — чтобы бизнес могли находить через нейросети и ИИ-поиск</label>
+                    <label><input type="checkbox" name="Продвижение и аналитика сайта" value="Локальное продвижение — чтобы клиенты находили бизнес в своём городе и регионе">Локальное продвижение — чтобы клиенты находили бизнес в своём городе и регионе</label>
+                    <label><input type="checkbox" name="Продвижение и аналитика сайта" value="Яндекс Метрика — подключить и настроить статистику посещений сайта">Яндекс Метрика — подключить и настроить статистику посещений сайта</label>
+                    <label><input type="checkbox" name="Продвижение и аналитика сайта" value="Яндекс Вебмастер и Google Search Console — подключить сервисы для проверки видимости сайта в поиске">Яндекс Вебмастер и Google Search Console — подключить сервисы для проверки видимости сайта в поиске</label>
+                    <label><input type="checkbox" name="Продвижение и аналитика сайта" value="Аудит и оптимизация — проверить существующий сайт и улучшить его работу">Аудит и оптимизация — проверить существующий сайт и улучшить его работу</label>
+                    <label><input type="checkbox" name="Продвижение и аналитика сайта" value="Обучение самостоятельному продвижению сайта">Обучение самостоятельному продвижению сайта</label>
+                    <label><input type="checkbox" name="Продвижение и аналитика сайта" value="Не разбираюсь в этом, необходима консультация">Не разбираюсь в этом, необходима консультация</label>
+                    <label><input type="checkbox" name="Продвижение и аналитика сайта" value="Пока не интересует">Пока не интересует</label>
                 </div>
             </div>
         </section>
@@ -587,6 +594,17 @@
             alert('Не получилось отправить. Попробуйте ещё раз или напишите на info@edu-smile.ru');
         });
     }
+
+    // «Пока не интересует» исключает остальные варианты продвижения.
+    var promotion = document.getElementById('promotionOptions');
+    promotion.addEventListener('change', function (event) {
+        var selected = event.target;
+        if (selected.type !== 'checkbox' || !selected.checked) return;
+        var none = 'Пока не интересует';
+        promotion.querySelectorAll('input[type=checkbox]').forEach(function (el) {
+            if (el !== selected && (selected.value === none || el.value === none)) el.checked = false;
+        });
+    });
 
     next.addEventListener('click', function () {
         if (!valid(current)) return;
