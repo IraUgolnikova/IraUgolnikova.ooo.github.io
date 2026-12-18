@@ -165,14 +165,7 @@
         <!-- 1 -->
         <section class="step" data-title="О вас и вашем деле">
             <h2>О вас и вашем деле</h2>
-            <div class="q">
-                <label for="name">Как вас зовут? <span class="req">*</span></label>
-                <input type="text" id="name" name="Имя" required>
-            </div>
-            <div class="q">
-                <label for="contact">Как с вами связаться? <span class="req">*</span> <span class="hint">телефон, Telegram или e-mail</span></label>
-                <input type="text" id="contact" name="Контакт" required>
-            </div>
+            <div class="q"><div class="q-title">На каком этапе ваше дело?</div><div class="options"><label><input type="radio" name="Этап бизнеса" value="Только планирую">Только планирую</label><label><input type="radio" name="Этап бизнеса" value="Недавно начал(а)">Недавно начал(а)</label><label><input type="radio" name="Этап бизнеса" value="Уже работаю">Уже работаю</label><label><input type="radio" name="Этап бизнеса" value="Развиваю действующий бизнес">Развиваю действующий бизнес</label></div></div><div class="q"><div class="q-title">Есть ли у вас сайт?</div><div class="options"><label><input type="radio" name="Наличие сайта" value="Нет">Нет</label><label><input type="radio" name="Наличие сайта" value="Есть, хочу обновить">Есть, хочу обновить</label><label><input type="radio" name="Наличие сайта" value="Есть, хочу новый">Есть, хочу новый</label><label><input type="radio" name="Наличие сайта" value="Пока не знаю">Пока не знаю</label></div></div>
             <div class="q">
                 <label for="brand">Как называется ваше дело? <span class="hint">бренд, мастерская, проект</span></label>
                 <input type="text" id="brand" name="Название дела">
@@ -181,7 +174,7 @@
                 <div class="q-title">Что вы продаёте или предлагаете?</div>
                 <div class="options">
                     <label><input type="checkbox" name="Что продаёт" value="Вещи ручной работы">Вещи ручной работы</label>
-                    <label><input type="checkbox" name="Что продаёт" value="Услуги">Услуги</label>
+                    <label><input type="checkbox" name="Что продаёт" value="Товары">Товары</label><label><input type="checkbox" name="Что продаёт" value="Услуги">Услуги</label>
                     <label><input type="checkbox" name="Что продаёт" value="Занятия / мастер-классы">Занятия / мастер-классы</label>
                     <label><input type="checkbox" name="Что продаёт" value="Онлайн-курсы">Онлайн-курсы</label>
                     <label><input type="checkbox" name="Что продаёт" value="Мероприятия">Мероприятия</label>
@@ -211,7 +204,7 @@
         <section class="step" data-title="Какой сайт нужен">
             <h2>Какой сайт вам ближе? <span class="req">*</span></h2>
             <div class="q">
-                <div class="cards" id="siteType">
+                <div class="q"><div class="q-title">Что должен делать сайт?</div><div class="options"><label><input type="checkbox" name="Цель сайта" value="Рассказать о бизнесе">Рассказать о бизнесе</label><label><input type="checkbox" name="Цель сайта" value="Привлекать клиентов">Привлекать клиентов</label><label><input type="checkbox" name="Цель сайта" value="Принимать заявки и запись">Принимать заявки и запись</label><label><input type="checkbox" name="Цель сайта" value="Продавать товары">Продавать товары</label><label><input type="checkbox" name="Цель сайта" value="Продавать услуги или обучение">Продавать услуги или обучение</label><label><input type="checkbox" name="Цель сайта" value="Автоматизировать работу">Автоматизировать работу</label><label><input type="checkbox" name="Цель сайта" value="Пока не знаю">Пока не знаю</label></div></div><div class="cards" id="siteType">
                     <label><input type="radio" name="Тип сайта" value="А. Визитка" required>
                         <span class="ico">🪪</span><b>Визитка</b>
                         <small>Кто я, что делаю, примеры работ, контакты, кнопка «Написать».</small></label>
@@ -227,7 +220,7 @@
                     <label><input type="radio" name="Тип сайта" value="Д. Продажа курсов/занятий">
                         <span class="ico">🎓</span><b>Курсы онлайн</b>
                         <small>Оплатил — получил доступ к урокам.</small></label>
-                    <label><input type="radio" name="Тип сайта" value="Не знаю, помогите выбрать">
+                    <label><input type="radio" name="Тип сайта" value="Запись на услуги"><span class="ico">📅</span><b>Запись на услуги</b><small>Клиент выбирает услугу и оставляет заявку на запись.</small></label><label><input type="radio" name="Тип сайта" value="Не знаю, помогите выбрать">
                         <span class="ico">🤔</span><b>Не знаю</b>
                         <small>Помогите выбрать.</small></label>
                 </div>
@@ -246,7 +239,7 @@
                 </div>
             </div>
             <div class="q">
-                <label for="goods">Расскажите про товары <span class="hint">варианты (размер, цвет, материал), в наличии или под заказ, сколько дней изготовление</span></label>
+                <label for="goods">Расскажите про товары или услуги <span class="hint">ассортимент, цены, длительность услуги или сроки изготовления</span></label>
                 <textarea id="goods" name="Про товары"></textarea>
             </div>
         </section>
@@ -274,7 +267,7 @@
                 </div>
             </div>
             <div class="q">
-                <div class="q-title">Доставка</div>
+                <div class="q-title">Доставка (если продаёте товары)</div>
                 <div class="options">
                     <label><input type="checkbox" name="Доставка" value="Самовывоз">Самовывоз</label>
                     <label><input type="checkbox" name="Доставка" value="По городу">По городу</label>
@@ -330,10 +323,10 @@
                 </div>
             </div>
             <div class="q">
-                <div class="q-title">Где разместить сайт?</div>
+                <div class="q-title">Что важнее при размещении сайта?</div>
                 <div class="options">
-                    <label><input type="radio" name="Размещение" value="Бесплатно (GitHub Pages)">Бесплатно (GitHub Pages)</label>
-                    <label><input type="radio" name="Размещение" value="Конструктор (Тильда и др.)">Конструктор (Тильда и др.)</label>
+                    <label><input type="radio" name="Размещение" value="Минимальные расходы">Минимальные расходы</label>
+                    <label><input type="radio" name="Размещение" value="Удобное самостоятельное управление">Удобное самостоятельное управление</label>
                     <label><input type="radio" name="Размещение" value="Не знаю, предложите варианты">Не знаю, предложите</label>
                 </div>
             </div>
@@ -346,11 +339,11 @@
                 </div>
             </div>
             <div class="q">
-                <div class="q-title">С чем вы уже работаете?</div>
+                <div class="q"><div class="q-title">Как часто используете нейросети?</div><div class="options"><label><input type="radio" name="Опыт ИИ" value="Никогда">Никогда</label><label><input type="radio" name="Опыт ИИ" value="Пробовал(а) несколько раз">Пробовал(а) несколько раз</label><label><input type="radio" name="Опыт ИИ" value="Иногда использую">Иногда использую</label><label><input type="radio" name="Опыт ИИ" value="Регулярно использую в бизнесе">Регулярно использую в бизнесе</label></div></div><div class="q-title">С чем вы уже работаете?</div>
                 <div class="options">
                     <label><input type="checkbox" name="Инструменты" value="ChatGPT">ChatGPT</label>
                     <label><input type="checkbox" name="Инструменты" value="Claude">Claude</label>
-                    <label><input type="checkbox" name="Инструменты" value="Claude Code">Claude Code</label>
+                    <label><input type="checkbox" name="Инструменты" value="Алиса">Алиса</label><label><input type="checkbox" name="Инструменты" value="GigaChat">GigaChat</label><label><input type="checkbox" name="Инструменты" value="DeepSeek">DeepSeek</label><label><input type="checkbox" name="Инструменты" value="Claude Code">Claude Code</label>
                     <label><input type="checkbox" name="Инструменты" value="Python / код">Python / код</label>
                     <label><input type="checkbox" name="Инструменты" value="GitHub">GitHub</label>
                     <label><input type="checkbox" name="Инструменты" value="Пока ни с чем">Пока ни с чем</label>
@@ -386,7 +379,7 @@
                     <label><input type="radio" name="Документы" value="Не знаю">Не знаю</label>
                 </div>
             </div>
-            <h2 style="margin-top:30px">Продвижение</h2>
+            <div class="q"><div class="q-title">Нужен ли на сайте ИИ-помощник?</div><div class="options"><label><input type="checkbox" name="ИИ на сайте" value="Отвечать на вопросы клиентов">Отвечать на вопросы клиентов</label><label><input type="checkbox" name="ИИ на сайте" value="Принимать заявки">Принимать заявки</label><label><input type="checkbox" name="ИИ на сайте" value="Помогать выбирать услуги или товары">Помогать выбирать услуги или товары</label><label><input type="checkbox" name="ИИ на сайте" value="Не нужен">Не нужен</label><label><input type="checkbox" name="ИИ на сайте" value="Хочу узнать подробнее">Хочу узнать подробнее</label></div></div><h2 style="margin-top:30px">Продвижение</h2>
             <div class="q">
                 <div class="q-title">Откуда придут посетители сайта?</div>
                 <div class="options">
@@ -409,7 +402,7 @@
         <!-- 7 -->
         <section class="step" data-title="Бюджет и сроки">
             <h2>Бюджет и сроки</h2>
-            <div class="q">
+            <div class="q" id="qCreate">
                 <div class="q-title">Сколько готовы вложить в создание сайта разово? <span class="hint">для ориентира — цены на рынке: одностраничный сайт (лендинг) — от 15 000 ₽; сайт на несколько страниц, например <a href="https://edu-smile.ru" target="_blank">edu-smile.ru</a>, — от 50 000 ₽; сайт с калькулятором и заявками, как <a href="https://rosaclean.ru" target="_blank">rosaclean.ru</a>, — от 150 000 ₽</span></div>
                 <div class="options">
                     <label><input type="radio" name="Бюджет разово" value="до 15 000 ₽">до 15 000 ₽</label>
@@ -419,7 +412,7 @@
                     <label><input type="radio" name="Бюджет разово" value="Хочу узнать варианты">Хочу узнать варианты</label>
                 </div>
             </div>
-            <div class="q">
+            <div class="q" id="qLearn">
                 <div class="q-title">Если хотите научиться делать сайт сами — сколько готовы вложить в обучение?</div>
                 <div class="options">
                     <label><input type="radio" name="Бюджет на обучение" value="до 5 000 ₽">до 5 000 ₽</label>
@@ -439,6 +432,13 @@
                 </div>
             </div>
             <div class="q">
+                <label for="name">Как вас зовут? <span class="req">*</span></label>
+                <input type="text" id="name" name="Имя" required>
+            </div>
+            <div class="q">
+                <label for="contact">Как с вами связаться? <span class="req">*</span> <span class="hint">телефон, Telegram или e-mail</span></label>
+                <input type="text" id="contact" name="Контакт" required>
+            </div><div class="q">
                 <label for="deadline">К какой дате нужен сайт? <span class="hint">есть ли повод: ярмарка, грант, сезон</span></label>
                 <input type="text" id="deadline" name="Срок и повод">
             </div>
@@ -463,7 +463,7 @@
 
     <div class="result" id="result">
         <div class="big">✅</div>
-        <h2 style="border:none;padding:0;display:inline-block">Спасибо! Анкета отправлена</h2>
+        <h2 id="resultTitle" style="border:none;padding:0;display:inline-block">Спасибо! Анкета отправлена</h2>
         <p>Я изучу ответы и свяжусь с вами в течение 2 рабочих дней.</p>
         <div id="demo"></div>
     </div>
@@ -484,6 +484,16 @@
     steps.forEach(function () { progress.appendChild(document.createElement('span')); });
 
     function show(i) {
+        var f = form.querySelector('input[name="Формат"]:checked');
+        var v = f ? f.value : '';
+        document.getElementById('qCreate').hidden = v.indexOf('Научите') === 0;
+        document.getElementById('qLearn').hidden = v.indexOf('Под ключ') === 0;
+        var goods = form.querySelector('input[name="Что продаёт"][value="Вещи ручной работы"]:checked');
+        var other = form.querySelector('input[name="Что продаёт"][value="Другое"]:checked');
+        var retail = form.querySelector('input[name="Что продаёт"][value="Товары"]:checked');
+        var picked = form.querySelector('input[name="Что продаёт"]:checked');
+        form.querySelector('input[name="Доставка"]').closest('.q').hidden = !!picked && !goods && !other && !retail;
+
         steps.forEach(function (s, n) { s.classList.toggle('active', n === i); });
         Array.prototype.forEach.call(progress.children, function (b, n) { b.classList.toggle('done', n <= i); });
         label.textContent = 'Шаг ' + (i + 1) + ' из ' + steps.length + ': ' + steps[i].dataset.title;
@@ -519,6 +529,7 @@
         var data = {};
         form.querySelectorAll('input[name], textarea[name]').forEach(function (el) {
             if (el.name === 'botcheck') return;
+            if (el.closest('[hidden]')) return;
             if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return;
             var v = el.value.trim();
             if (!v) return;
@@ -537,6 +548,7 @@
         label.style.display = 'none';
         document.getElementById('result').style.display = 'block';
         if (demoText) {
+            document.getElementById("resultTitle").textContent = "Анкета не отправлена — демо-режим";
             document.getElementById('demo').innerHTML =
                 '<p class="hint">Демо-режим: ключ сервиса форм ещё не вставлен, поэтому письмо не ушло. Вот что пришло бы на почту:</p>' +
                 '<div class="demo-box"></div>';
